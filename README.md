@@ -85,4 +85,5 @@ npm test
 ## License
 
 Created by **Shih-Yi Winnie Hsiung**
+
 MIT — see [LICENSE](LICENSE).

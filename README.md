@@ -1,8 +1,6 @@
-# GelBlot Quant
+# SDSGel Blot Quant
 
 **SDS-PAGE (BSA Standard Curve) & Western Blot Protein Quantification Studio**
-
-Created by **Shih-Yi Winnie Hsiung**
 
 A zero-dependency, offline-capable web application for quantifying unknown protein concentrations from **SDS-PAGE gels** (using **BSA** or custom protein standards) and comparing them side-by-side against **Western blot** immunodetection signals.
 
@@ -22,6 +20,22 @@ $$\text{Concentration (mg/mL)} = \frac{\text{Estimated Mass (µg)}}{\text{Loaded
 - **Export & Project Persistence**: Export full tables to **CSV** and save/load sessions as **JSON**.
 - **Built-in Demo Mode**: Includes a synthetic Coomassie SDS-PAGE (BSA 0.25–4.0 µg + 3 samples) and matching chemiluminescent Western blot so you can test the full workflow immediately.
 
+##Screenshot
+
+<img width="1192" height="772" alt="UI_User interface" src="https://github.com/user-attachments/assets/9772c0da-87f7-408a-86f4-a246b5551956" />
+User Interface
+
+---
+
+<img width="1202" height="718" alt="UI_Measurement table" src="https://github.com/user-attachments/assets/849bf610-d4cb-410d-b980-87977bd32b70" />
+Result Table
+
+---
+
+<img width="1208" height="720" alt="UI_Comparison plot" src="https://github.com/user-attachments/assets/d951a7fc-54cb-4c6e-b840-e47e4927613b" />
+Comparison Plot
+
+---
 ## Project Structure
 
 ```text
@@ -42,7 +56,12 @@ gel-blot-quant/
 └── README.md
 ```
 
-## Quick Start
+## Live on Github
+
+- https://Winnie-Hsiung.github.io/SDSGel-Blot-Quant/
+- 
+
+## Download to your computer
 
 No build step or external dependencies required.
 
@@ -62,15 +81,8 @@ No build step or external dependencies required.
 npm test
 ```
 
-## Deploying to GitHub Pages
-
-This repository includes `.github/workflows/pages.yml`, which automatically runs `npm test` and deploys the app to GitHub Pages on every push to `main`:
-
-1. Push this repository to GitHub.
-2. In your GitHub repository, go to **Settings → Pages**.
-3. Under **Build and deployment → Source**, select **GitHub Actions**.
-4. Your live app will be published at `https://<your-username>.github.io/gel-blot-quant/`.
 
 ## License
 
+Created by **Shih-Yi Winnie Hsiung**
 MIT — see [LICENSE](LICENSE).

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GelBlot Quant — SDS-PAGE &amp; Western Blot Protein Quantification</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+          <rect x="2" y="3" width="10" height="22" rx="2.5" stroke="#2563eb" stroke-width="2" fill="#eff6ff" />
+          <line x1="4.5" y1="9" x2="9.5" y2="9" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round" />
+          <line x1="4.5" y1="14" x2="9.5" y2="14" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" />
+          <line x1="4.5" y1="19" x2="9.5" y2="19" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round" />
+          <rect x="16" y="3" width="10" height="22" rx="2.5" stroke="#0d9488" stroke-width="2" fill="#0f172a" />
+          <line x1="18.5" y1="14" x2="23.5" y2="14" stroke="#5eead4" stroke-width="2.6" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div>
+        <h1>GelBlot Quant</h1>
+        <p class="subtitle">SDS-PAGE (BSA Standard) &amp; Western Blot Densitometry Studio</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button id="btn-load-demo" class="btn btn-primary" title="Load synthetic Coomassie BSA gel & matching chemiluminescent Western blot">
+        Load Demo Gel &amp; Blot
+      </button>
+      <button id="btn-save-project" class="btn btn-secondary" title="Save ROIs & settings as JSON">
+        Save JSON
+      </button>
+      <label class="btn btn-secondary file-btn" title="Restore saved JSON project">
+        Load JSON
+        <input id="input-load-project" type="file" accept=".json,application/json" hidden />
+      </label>
+      <button id="btn-export-csv" class="btn btn-accent" title="Download quantification & comparison results as CSV">
+        Export CSV
+      </button>
+    </div>
+  </header>
+
+  <section class="assay-bar">
+    <div class="assay-group">
+      <label>
+        <span>Standard</span>
+        <input id="cfg-std-name" type="text" value="BSA" class="input-sm" style="width: 96px;" />
+      </label>
+      <label>
+        <span>Mass Unit</span>
+        <select id="cfg-mass-unit" class="input-sm">
+          <option value="ug" selected>µg</option>
+          <option value="ng">ng</option>
+        </select>
+      </label>
+      <label>
+        <span>Curve Fit</span>
+        <select id="cfg-fit-model" class="input-sm">
+          <option value="linear" selected>Linear (y = mx + b)</option>
+          <option value="linear-zero">Linear (Forced Zero)</option>
+          <option value="quadratic">Quadratic (y = ax² + bx + c)</option>
+        </select>
+      </label>
+      <label>
+        <span>Target MW (kDa)</span>
+        <input id="cfg-mw-kda" type="number" min="0" step="0.5" value="55" class="input-sm" style="width: 78px;" title="Optional molecular weight to compute µM molarity" />
+      </label>
+    </div>
+
+    <div class="view-switcher" role="group" aria-label="Workspace Layout">
+      <button class="seg-btn active" data-layout="split">Side-by-Side</button>
+      <button class="seg-btn" data-layout="sds">SDS-PAGE Only</button>
+      <button class="seg-btn" data-layout="blot">Western Blot Only</button>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <!-- Dual Gel & Blot Canvas Workspace -->
+    <section id="panels-grid" class="panels-grid layout-split">
+      <!-- LEFT PANEL: SDS-PAGE -->
+      <article id="card-sds" class="panel-card panel-sds">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <span class="pill pill-sds">SDS-PAGE</span>
+            <h2>Gel Image &amp; BSA Standards</h2>
+            <span id="sds-filename" class="filename-tag">No image loaded</span>
+          </div>
+          <label class="btn btn-sm btn-primary file-btn">
+            Upload Gel
+            <input id="sds-file-input" type="file" accept="image/*" hidden />
+          </label>
+        </div>
+
+        <div class="panel-toolbar">
+          <div class="tool-group" data-panel="sds">
+            <button class="tool-btn active" data-tool="select" title="Select, move, or resize ROIs">Select</button>
+            <button class="tool-btn tool-std" data-tool="standard" title="Draw or click-to-place BSA Standard ROI">+ Standard</button>
+            <button class="tool-btn tool-smp" data-tool="sample" title="Draw or click-to-place Sample ROI">+ Sample</button>
+            <button class="tool-btn tool-bg" data-tool="background" title="Draw optional Background ROI">+ BG</button>
+          </div>
+          <div class="tool-actions">
+            <button id="sds-clone-right" class="btn btn-xs btn-ghost" title="Duplicate selected ROI shifted right (same box size)">Clone →</button>
+            <button id="sds-match-size" class="btn btn-xs btn-ghost" title="Resize all Standard & Sample ROIs to match selected box">Match Sizes</button>
+            <button id="sds-delete-roi" class="btn btn-xs btn-danger-ghost" title="Delete selected ROI (Delete/Backspace)">Delete</button>
+            <button id="sds-clear-rois" class="btn btn-xs btn-ghost" title="Remove all ROIs on SDS-PAGE">Clear</button>
+          </div>
+        </div>
+
+        <div class="panel-controls">
+          <label class="ctrl-item">
+            <span>Polarity</span>
+            <select id="sds-polarity" class="input-xs">
+              <option value="dark" selected>Dark bands (Coomassie/Silver)</option>
+              <option value="bright">Bright bands (Stain-Free/UV)</option>
+            </select>
+          </label>
+          <label class="ctrl-item">
+            <span>Background</span>
+            <select id="sds-bg-method" class="input-xs">
+              <option value="local-ring" selected>Local Perimeter (Recommended)</option>
+              <option value="bg-roi">Dedicated BG ROI</option>
+              <option value="min-pixel">Min Pixel Baseline</option>
+              <option value="none">None (Raw)</option>
+            </select>
+          </label>
+          <label class="ctrl-check" title="Visual display only — densitometry always reads raw pixel intensities">
+            <input id="sds-invert" type="checkbox" />
+            <span>Invert View</span>
+          </label>
+          <label class="ctrl-check" title="Highlight saturated pixels (signal ≥ 252) in red">
+            <input id="sds-sat" type="checkbox" />
+            <span>Saturation</span>
+          </label>
+        </div>
+
+        <div class="panel-sliders">
+          <label class="slider-item">
+            <span>Rot <b id="sds-rot-val">0°</b></span>
+            <input id="sds-rot" type="range" min="-15" max="15" step="0.5" value="0" />
+          </label>
+          <label class="slider-item" title="Visual only — does not affect raw pixel measurement">
+            <span>Contrast</span>
+            <input id="sds-contrast" type="range" min="-60" max="60" step="2" value="0" />
+          </label>
+          <label class="slider-item" title="Visual only — does not affect raw pixel measurement">
+            <span>Bright</span>
+            <input id="sds-brightness" type="range" min="-60" max="60" step="2" value="0" />
+          </label>
+          <label class="slider-item">
+            <span>Zoom <b id="sds-zoom-val">100%</b></span>
+            <input id="sds-zoom" type="range" min="1" max="3" step="0.25" value="1" />
+          </label>
+        </div>
+
+        <div id="sds-canvas-wrap" class="canvas-wrap">
+          <div id="sds-empty" class="empty-dropzone">
+            <p class="empty-title">Drop SDS-PAGE gel image here</p>
+            <p class="empty-sub">PNG, JPG, WebP — Coomassie, Silver, or Stain-Free gel with BSA standards</p>
+          </div>
+          <canvas id="sds-canvas" style="display: none;"></canvas>
+        </div>
+      </article>
+
+      <!-- RIGHT PANEL: WESTERN BLOT -->
+      <article id="card-blot" class="panel-card panel-blot">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <span class="pill pill-blot">Western Blot</span>
+            <h2>Immunoblot Image</h2>
+            <span id="blot-filename" class="filename-tag">No image loaded</span>
+          </div>
+          <label class="btn btn-sm btn-teal file-btn">
+            Upload Blot
+            <input id="blot-file-input" type="file" accept="image/*" hidden />
+          </label>
+        </div>
+
+        <div class="panel-toolbar">
+          <div class="tool-group" data-panel="blot">
+            <button class="tool-btn active" data-tool="select" title="Select, move, or resize ROIs">Select</button>
+            <button class="tool-btn tool-std" data-tool="standard" title="Optional: add recombinant protein standard ROI on blot">+ Standard</button>
+            <button class="tool-btn tool-smp" data-tool="sample" title="Draw or click-to-place Sample ROI">+ Sample</button>
+            <button class="tool-btn tool-bg" data-tool="background" title="Draw optional Background ROI">+ BG</button>
+          </div>
+          <div class="tool-actions">
+            <button id="blot-clone-right" class="btn btn-xs btn-ghost" title="Duplicate selected ROI shifted right (same box size)">Clone →</button>
+            <button id="blot-match-size" class="btn btn-xs btn-ghost" title="Resize all Standard & Sample ROIs to match selected box">Match Sizes</button>
+            <button id="blot-delete-roi" class="btn btn-xs btn-danger-ghost" title="Delete selected ROI">Delete</button>
+            <button id="blot-clear-rois" class="btn btn-xs btn-ghost" title="Remove all ROIs on Western Blot">Clear</button>
+          </div>
+        </div>
+
+        <div class="panel-controls">
+          <label class="ctrl-item">
+            <span>Polarity</span>
+            <select id="blot-polarity" class="input-xs">
+              <option value="bright" selected>Bright bands (ECL / Fluorescence)</option>
+              <option value="dark">Dark bands (Film / Colorimetric)</option>
+            </select>
+          </label>
+          <label class="ctrl-item">
+            <span>Background</span>
+            <select id="blot-bg-method" class="input-xs">
+              <option value="local-ring" selected>Local Perimeter (Recommended)</option>
+              <option value="bg-roi">Dedicated BG ROI</option>
+              <option value="min-pixel">Min Pixel Baseline</option>
+              <option value="none">None (Raw)</option>
+            </select>
+          </label>
+          <label class="ctrl-check" title="Visual display only — densitometry always reads raw pixel intensities">
+            <input id="blot-invert" type="checkbox" />
+            <span>Invert View</span>
+          </label>
+          <label class="ctrl-check" title="Highlight saturated pixels (signal ≥ 252) in red">
+            <input id="blot-sat" type="checkbox" />
+            <span>Saturation</span>
+          </label>
+        </div>
+
+        <div class="panel-sliders">
+          <label class="slider-item">
+            <span>Rot <b id="blot-rot-val">0°</b></span>
+            <input id="blot-rot" type="range" min="-15" max="15" step="0.5" value="0" />
+          </label>
+          <label class="slider-item" title="Visual only — does not affect raw pixel measurement">
+            <span>Contrast</span>
+            <input id="blot-contrast" type="range" min="-60" max="60" step="2" value="0" />
+          </label>
+          <label class="slider-item" title="Visual only — does not affect raw pixel measurement">
+            <span>Bright</span>
+            <input id="blot-brightness" type="range" min="-60" max="60" step="2" value="0" />
+          </label>
+          <label class="slider-item">
+            <span>Zoom <b id="blot-zoom-val">100%</b></span>
+            <input id="blot-zoom" type="range" min="1" max="3" step="0.25" value="1" />
+          </label>
+        </div>
+
+        <div id="blot-canvas-wrap" class="canvas-wrap">
+          <div id="blot-empty" class="empty-dropzone">
+            <p class="empty-title">Drop Western blot image here</p>
+            <p class="empty-sub">PNG, JPG, WebP — Chemiluminescence (ECL), fluorescence, or film scan</p>
+          </div>
+          <canvas id="blot-canvas" style="display: none;"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <!-- Tip Strip -->
+    <div class="tip-strip">
+      <strong>Tip:</strong> Display brightness, contrast, and view inversion are <em>visual only</em> — densitometry always integrates raw pixel intensities. Click once in <code>+ Standard</code> or <code>+ Sample</code> mode to drop a box matching your previous ROI's exact dimensions, or use <strong>Match Sizes</strong> before reading concentrations.
+    </div>
+
+    <!-- Section 2: Standard Curve + Band Profile Inspector -->
+    <section class="analysis-grid">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>Standard Curve (<span id="curve-std-title">BSA</span>)</h3>
+            <p id="curve-meta" class="card-sub">Equation &amp; R² will appear when ≥ 2 standards are placed.</p>
+          </div>
+          <div class="curve-tabs">
+            <button class="tab-pill active" data-curve-panel="sds">SDS-PAGE</button>
+            <button class="tab-pill" data-curve-panel="blot">Western Blot</button>
+          </div>
+        </div>
+        <div class="chart-box">
+          <svg id="svg-std-curve" class="chart-svg"></svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>Selected Band Inspector &amp; 1D Profile</h3>
+            <p id="inspector-sub" class="card-sub">Click any ROI box on either image to inspect peak shape and saturation.</p>
+          </div>
+          <span id="inspector-badge" class="status-badge badge-neutral">No Selection</span>
+        </div>
+
+        <div id="inspector-metrics" class="metrics-strip">
+          <div class="metric-tile"><span>Area</span><strong id="m-area">—</strong></div>
+          <div class="metric-tile"><span>BG Level</span><strong id="m-bg">—</strong></div>
+          <div class="metric-tile"><span>Net IntDen</span><strong id="m-net">—</strong></div>
+          <div class="metric-tile"><span>Saturation</span><strong id="m-sat">—</strong></div>
+        </div>
+
+        <div class="chart-box profile-box">
+          <svg id="svg-band-profile" class="chart-svg"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Editable Tables (BSA Standards & Sample Concentrations) -->
+    <section class="tables-grid">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>Standard Bands (<span id="tbl-std-panel-label">SDS-PAGE</span>)</h3>
+            <p class="card-sub">Edit known loaded protein mass per lane (<span class="unit-mass">µg</span>).</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Label</th>
+                <th>Known Mass (<span class="unit-mass">µg</span>)</th>
+                <th class="num">Area (px²)</th>
+                <th class="num">BG</th>
+                <th class="num">Net IntDen</th>
+                <th class="num">Sat %</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="tbody-standards"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>Sample Protein Concentration (<span id="tbl-smp-panel-label">SDS-PAGE</span> via <span id="tbl-smp-std-name">BSA</span>)</h3>
+            <p class="card-sub">Conc (mg/mL) = (Est. Mass µg ÷ Loaded µL) × Dilution. Match sample names across panels to compare.</p>
+          </div>
+          <div class="curve-tabs">
+            <button class="tab-pill smp-tab active" data-smp-panel="sds">SDS-PAGE</button>
+            <button class="tab-pill smp-tab" data-smp-panel="blot">Western Blot</button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Sample Name</th>
+                <th>Vol (µL)</th>
+                <th>Dil (×)</th>
+                <th class="num">Net IntDen</th>
+                <th class="num">Est. Mass (<span class="unit-mass">µg</span>)</th>
+                <th class="num">Conc. (mg/mL)</th>
+                <th class="num">µM</th>
+                <th>Range</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="tbody-sds-samples"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: SDS-PAGE vs Western Blot Comparison -->
+    <section class="card comparison-section">
+      <div class="card-header">
+        <div>
+          <h3>SDS-PAGE vs. Western Blot Comparison &amp; Normalization</h3>
+          <p class="card-sub">Pairs samples by matching label across both panels to compute Blot/SDS-PAGE specific signal ratio and fold change.</p>
+        </div>
+        <label class="ref-selector">
+          <span>Reference Sample (1.00×)</span>
+          <select id="cfg-ref-sample" class="input-sm"></select>
+        </label>
+      </div>
+
+      <div class="comparison-body">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Sample</th>
+                <th class="num">SDS Mass (<span class="unit-mass">µg</span>)</th>
+                <th class="num">SDS Conc. (mg/mL)</th>
+                <th class="num">SDS Fold</th>
+                <th class="num">Blot Net IntDen</th>
+                <th class="num">Blot Conc. (mg/mL)</th>
+                <th class="num">Blot Fold</th>
+                <th class="num" title="Western Blot Net IntDen divided by SDS-PAGE Protein Mass">Blot / SDS Ratio</th>
+                <th class="num" title="Blot/SDS Ratio normalized to Reference Sample = 1.00×">Norm. Fold</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-comparison"></tbody>
+          </table>
+        </div>
+
+        <div class="chart-box comparison-chart-box">
+          <svg id="svg-comparison" class="chart-svg"></svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>GelBlot Quant — Runs 100% locally in your browser. No gel or blot images ever leave your computer.</span>
+  </footer>
+
+  <script src="src/math.js"></script>
+  <script src="src/canvas-panel.js"></script>
+  <script src="src/charts.js"></script>
+  <script src="src/demo-generator.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

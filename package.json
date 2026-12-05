@@ -1,0 +1,27 @@
+{
+  "name": "gel-blot-quant",
+  "version": "1.0.0",
+  "description": "Offline-ready web app for SDS-PAGE (BSA standard curve) and Western blot protein densitometry and concentration quantification.",
+  "main": "src/math.js",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node test/math.test.js"
+  },
+  "keywords": [
+    "sds-page",
+    "western-blot",
+    "densitometry",
+    "protein-quantification",
+    "bsa-standard-curve",
+    "bioinformatics",
+    "biochemistry"
+  ],
+  "license": "MIT",
+  "files": [
+    "index.html",
+    "styles.css",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ]
+}

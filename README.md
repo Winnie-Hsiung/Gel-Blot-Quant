@@ -62,7 +62,7 @@ npm test
 
 **Or Run on GitHub Page**
 
-- https://Winnie-Hsiung.github.io/gel-blot-quant/
+- https://Winnie-Hsiung.github.io/SDSGel-Blot-Quant/
 
 ## License
 

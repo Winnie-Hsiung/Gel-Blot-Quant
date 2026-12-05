@@ -40,7 +40,13 @@ gel-blot-quant/
 └── README.md
 ```
 
-## Quick Start
+
+##Live on GitHub Page
+
+- https://Winnie-Hsiung.github.io/SDSGel-Blot-Quant/
+
+
+## Quick Start - Download on your computer
 
 No build step or external dependencies required.
 
@@ -60,9 +66,6 @@ No build step or external dependencies required.
 npm test
 ```
 
-**Or Run on GitHub Page**
-
-- https://Winnie-Hsiung.github.io/SDSGel-Blot-Quant/
 
 ## License
 

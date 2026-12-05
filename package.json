@@ -1,6 +1,7 @@
 {
   "name": "gel-blot-quant",
   "version": "1.0.0",
+  "author": "Shih-Yi Winnie Hsiung",
   "description": "Offline-ready web app for SDS-PAGE (BSA standard curve) and Western blot protein densitometry and concentration quantification.",
   "main": "src/math.js",
   "scripts": {

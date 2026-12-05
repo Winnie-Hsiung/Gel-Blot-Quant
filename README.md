@@ -2,6 +2,8 @@
 
 **SDS-PAGE (BSA Standard Curve) & Western Blot Protein Quantification Studio**
 
+Created by **Shih-Yi Winnie Hsiung**
+
 A zero-dependency, offline-capable web application for quantifying unknown protein concentrations from **SDS-PAGE gels** (using **BSA** or custom protein standards) and comparing them side-by-side against **Western blot** immunodetection signals.
 
 ## Key Capabilities
@@ -40,13 +42,7 @@ gel-blot-quant/
 └── README.md
 ```
 
-
-##Live on GitHub Page
-
-- https://Winnie-Hsiung.github.io/SDSGel-Blot-Quant/
-
-
-## Quick Start - Download on your computer
+## Quick Start
 
 No build step or external dependencies required.
 
@@ -66,6 +62,14 @@ No build step or external dependencies required.
 npm test
 ```
 
+## Deploying to GitHub Pages
+
+This repository includes `.github/workflows/pages.yml`, which automatically runs `npm test` and deploys the app to GitHub Pages on every push to `main`:
+
+1. Push this repository to GitHub.
+2. In your GitHub repository, go to **Settings → Pages**.
+3. Under **Build and deployment → Source**, select **GitHub Actions**.
+4. Your live app will be published at `https://<your-username>.github.io/gel-blot-quant/`.
 
 ## License
 

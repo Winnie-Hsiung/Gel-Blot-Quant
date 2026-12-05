@@ -39,7 +39,7 @@ Comparison Plot
 ## Project Structure
 
 ```text
-gel-blot-quant/
+SDSGel-Blot-Quant/
 ├── index.html                   # Dual-panel SDS-PAGE & Western Blot UI
 ├── styles.css                   # Responsive laboratory dashboard styling
 ├── src/

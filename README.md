@@ -1,4 +1,4 @@
-# SDSGel Blot Quant
+# GelBlot Quant
 
 **SDS-PAGE (BSA Standard Curve) & Western Blot Protein Quantification Studio**
 

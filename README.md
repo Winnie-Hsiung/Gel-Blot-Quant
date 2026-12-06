@@ -58,7 +58,7 @@ SDSGel-Blot-Quant/
 
 ## Live on Github
 
-- https://Winnie-Hsiung.github.io/SDSGel-Blot-Quant/
+- https://Winnie-Hsiung.github.io/Gel-Blot-Quant/
 - 
 
 ## Download to your computer
@@ -68,8 +68,8 @@ No build step or external dependencies required.
 1. **Direct open**: Double-click `index.html` to open the app in your browser.
 2. **Or run a local server**:
    ```bash
-   git clone https://github.com/<your-username>/gel-blot-quant.git
-   cd gel-blot-quant
+   git clone https://github.com/Winnie-Hsiung/Gel-Blot-Quant.git
+   cd Gel-Blot-Quant
    npm start
    # or: python3 -m http.server 8080
    ```

@@ -20,7 +20,7 @@ $$\text{Concentration (mg/mL)} = \frac{\text{Estimated Mass (µg)}}{\text{Loaded
 - **Export & Project Persistence**: Export full tables to **CSV** and save/load sessions as **JSON**.
 - **Built-in Demo Mode**: Includes a synthetic Coomassie SDS-PAGE (BSA 0.25–4.0 µg + 3 samples) and matching chemiluminescent Western blot so you can test the full workflow immediately.
 
-##Screenshot
+## Screenshot
 
 <img width="1192" height="772" alt="UI_User interface" src="https://github.com/user-attachments/assets/9772c0da-87f7-408a-86f4-a246b5551956" />
 User Interface

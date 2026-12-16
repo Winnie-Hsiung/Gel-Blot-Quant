@@ -1,5 +1,7 @@
 # GelBlot Quant
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25276165.svg)](https://doi.org/10.5281/zenodo.25276165)
+
 **SDS-PAGE (BSA Standard Curve) & Western Blot Protein Quantification Studio**
 
 A zero-dependency, offline-capable web application for quantifying unknown protein concentrations from **SDS-PAGE gels** (using **BSA** or custom protein standards) and comparing them side-by-side against **Western blot** immunodetection signals.

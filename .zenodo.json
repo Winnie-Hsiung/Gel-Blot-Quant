@@ -1,1 +1,23 @@
-
+{
+  "title": "GelBlot Quant: SDS-PAGE (BSA Standard Curve) and Western Blot Protein Quantification Studio",
+  "upload_type": "software",
+  "description": "Zero-dependency, offline-capable browser web application for quantifying unknown protein concentrations from SDS-PAGE gels using BSA or custom protein standards and comparing them side-by-side against Western blot immunodetection signals. Includes dual-panel band analysis, uniform-area ROI tools with saturation highlighting, local perimeter median background subtraction, linear/forced-zero/quadratic standard curve fitting with R-squared reporting, mg/mL and uM calculations, Blot/SDS-PAGE fold-change ratios, and CSV/JSON export.",
+  "creators": [
+    {
+      "name": "Hsiung, Shih-Yi",
+      "affiliation": "Glycan and Life Systems Integration Center (GaLSIC), Soka University, Tokyo, Japan",
+      "orcid": "0000-0003-0363-5987"
+    }
+  ],
+  "keywords": [
+    "SDS-PAGE",
+    "Western blot",
+    "protein quantification",
+    "densitometry",
+    "BSA standard curve",
+    "gel analysis",
+    "web application"
+  ],
+  "license": "MIT",
+  "access_right": "open"
+}
